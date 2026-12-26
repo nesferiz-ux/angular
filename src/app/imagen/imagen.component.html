@@ -1,0 +1,6 @@
+<article class="tarjeta">
+  <button type="button" (click)="mostrar()" [attr.aria-label]="'Ampliar ' + imagen.titulo">
+    <img [src]="imagen.archivo" [alt]="imagen.descripcion" loading="lazy" />
+    <span class="titulo">{{ imagen.titulo }}</span>
+  </button>
+</article>

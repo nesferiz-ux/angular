@@ -1,0 +1,24 @@
+<main class="contenedor">
+  <header class="cabecera">
+    <h1>Galería de paisajes</h1>
+    <p>Una pequeña colección de imágenes de naturaleza.</p>
+  </header>
+
+  <section class="rejilla" aria-label="Imágenes de la galería">
+    @for (imagen of imagenes; track imagen.id) {
+      <app-imagen [imagen]="imagen" (seleccionar)="abrirImagen($event)" />
+    }
+  </section>
+
+  <footer class="pie">Actividad 2 · Desarrollo de Aplicaciones en Red</footer>
+</main>
+
+@if (imagenSeleccionada; as imagen) {
+  <div class="fondo-modal" (click)="cerrarImagen()" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" [attr.aria-label]="imagen.titulo" (click)="$event.stopPropagation()">
+      <button type="button" class="cerrar" (click)="cerrarImagen()" aria-label="Cerrar imagen ampliada">×</button>
+      <img [src]="imagen.archivo" [alt]="imagen.descripcion" />
+      <p>{{ imagen.titulo }}</p>
+    </div>
+  </div>
+}
